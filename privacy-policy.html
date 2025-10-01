@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 — 环境音混音台</title>
+  <style>
+    body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 24px; color: #222; line-height: 1.7; }
+    .container { max-width: 860px; margin: 0 auto; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .meta { color: #666; margin-bottom: 24px; }
+    h2 { font-size: 18px; margin-top: 24px; }
+    ul { margin: 8px 0 16px 22px; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+    .footer { margin-top: 32px; font-size: 14px; color: #666; }
+    a { color: #0a84ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="环境音混音台浏览器扩展的隐私政策，说明不采集个人数据，仅本地存储设置。">
+</head>
+<body>
+  <div class="container">
+    <h1>隐私政策</h1>
+    <div class="meta">适用于浏览器扩展「环境音混音台」。生效日期：2025-10-01</div>
+
+    <p>我们非常重视您的隐私。本隐私政策解释本扩展在使用过程中如何处理数据。概要：本扩展<strong>不采集</strong>个人身份信息、不读取网页内容、不跟踪浏览行为；仅在本地保存与音频混音相关的设置，方便您下次使用时恢复。</p>
+
+    <h2>我们收集哪些数据</h2>
+    <ul>
+      <li>不收集任何个人身份信息（如姓名、邮箱、账号、IP、Cookie 等）。</li>
+      <li>不读取、修改或上传您访问网页的内容。</li>
+      <li>仅使用 <code>chrome.storage.local</code> 在本地保存混音设置（主音量、各通道音量、静音状态、均衡旋钮位置、当前预设与开关状态）。这些数据仅存储在您的设备中。</li>
+    </ul>
+
+    <h2>权限与用途</h2>
+    <ul>
+      <li><code>storage</code>：用于本地保存和恢复音频混音设置。</li>
+      <li><code>offscreen</code>：用于在关闭弹窗后继续后台播放环境音（<em>AUDIO_PLAYBACK</em>），不读取网页数据。</li>
+    </ul>
+
+    <h2>网络请求</h2>
+    <p>扩展默认使用内置的本地音频文件（位于 <code>sounds/</code> 目录）。如果您选择使用在线音频作为备用资源（需在清晰、单一域名的 <code>host_permissions</code> 下配置），我们仅进行静态音频文件的读取请求，不会携带登录态或敏感信息。</p>
+
+    <h2>数据安全</h2>
+    <ul>
+      <li>设置数据仅保存在本地设备，不会被发送到我们的服务器。</li>
+      <li>我们不使用第三方分析、广告或追踪服务。</li>
+    </ul>
+
+    <h2>您的选择与控制</h2>
+    <ul>
+      <li>您可以在扩展弹窗中随时重置音量或清除设置。</li>
+      <li>如启用在线音频源，您可在设置中关闭相关选项。</li>
+    </ul>
+
+    <h2>政策更新</h2>
+    <p>我们可能根据功能调整更新本政策。重要变更将通过项目的发布说明进行提示。建议您不定期查看最新版本。</p>
+
+    <h2>联系与反馈</h2>
+    <p>若您对隐私有任何问题或建议，请通过电子邮箱联系：
+      <a href="mailto:yhz123456718@qq.com">yhz123456718@qq.com</a>
+    </p>
+
+    <div class="footer">版本：1.0.0｜维护者：Yangyang178｜项目：environment-hunheyin</div>
+  </div>
+</body>
+</html>

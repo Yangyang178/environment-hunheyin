@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>环境音混音台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="mixer-container">
+        <div class="mixer-header">
+            <h1>🎛️ 环境音混音台</h1>
+            <div class="master-controls">
+                <button id="ambientToggle" class="ambient-toggle active">
+                    <span class="toggle-icon">🎵</span>
+                    <span class="toggle-text">环境音开启</span>
+                </button>
+                <div class="master-volume">
+                    <label>主音量</label>
+                    <input type="range" id="masterVolume" min="0" max="100" value="70" class="volume-slider master">
+                    <span class="volume-display">70%</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mixer-board">
+            <!-- 雨声通道 -->
+            <div class="channel" data-sound="rain">
+                <div class="channel-header">
+                    <h3>🌧️ 雨声</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 咖啡馆通道 -->
+            <div class="channel" data-sound="cafe">
+                <div class="channel-header">
+                    <h3>☕ 咖啡馆</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 森林通道 -->
+            <div class="channel" data-sound="forest">
+                <div class="channel-header">
+                    <h3>🌲 森林</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 海浪通道 -->
+            <div class="channel" data-sound="ocean">
+                <div class="channel-header">
+                    <h3>🌊 海浪</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 白噪音通道 -->
+            <div class="channel" data-sound="whitenoise">
+                <div class="channel-header">
+                    <h3>📻 白噪音</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 篝火通道 -->
+            <div class="channel" data-sound="fire">
+                <div class="channel-header">
+                    <h3>🔥 篝火</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 风声通道 -->
+            <div class="channel" data-sound="wind">
+                <div class="channel-header">
+                    <h3>🍃 风声</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 雷声通道 -->
+            <div class="channel" data-sound="thunder">
+                <div class="channel-header">
+                    <h3>⛈️ 雷声</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 夜晚虫鸣通道 -->
+            <div class="channel" data-sound="night">
+                <div class="channel-header">
+                    <h3>🌌 夜晚虫鸣</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 溪流通道 -->
+            <div class="channel" data-sound="river">
+                <div class="channel-header">
+                    <h3>🏞️ 溪流</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 城市通道 -->
+            <div class="channel" data-sound="city">
+                <div class="channel-header">
+                    <h3>🏙️ 城市</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 图书馆通道 -->
+            <div class="channel" data-sound="library">
+                <div class="channel-header">
+                    <h3>📚 图书馆</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 雨夜通道 -->
+            <div class="channel" data-sound="rainynight">
+                <div class="channel-header">
+                    <h3>🌧️🌌 雨夜</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+
+            <!-- 山谷回响通道 -->
+            <div class="channel" data-sound="valley">
+                <div class="channel-header">
+                    <h3>⛰️ 山谷回响</h3>
+                    <button class="mute-btn">🔇</button>
+                </div>
+                <div class="eq-section">
+                    <div class="eq-knob">
+                        <label>高频</label>
+                        <div class="knob" data-param="highpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                    <div class="eq-knob">
+                        <label>低频</label>
+                        <div class="knob" data-param="lowpass">
+                            <div class="knob-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="volume-section">
+                    <input type="range" class="volume-fader" min="0" max="100" value="0" orient="vertical">
+                    <div class="volume-label">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mixer-footer">
+            <div class="preset-controls">
+                <button class="preset-btn" data-preset="focus">专注模式</button>
+                <button class="preset-btn" data-preset="relax">放松模式</button>
+                <button class="preset-btn" data-preset="sleep">睡眠模式</button>
+                <button class="preset-btn" data-preset="city">城市氛围</button>
+                <button class="preset-btn" data-preset="library">图书馆静谧</button>
+                <button class="preset-btn" data-preset="rainynight">雨夜沉浸</button>
+                <button class="preset-btn" data-preset="valley">山谷回响</button>
+                <button class="preset-btn" id="savePreset">保存设置</button>
+                <button class="preset-btn" id="resetVolumes">音量重置</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="audio-engine.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
