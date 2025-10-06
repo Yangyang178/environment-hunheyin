@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "环境音混音台",
+    "description": "扩展的中文名称"
+  },
+  "extDescription": {
+    "message": "专业的环境音混音工具，让你像调音师一样混合不同的背景音效",
+    "description": "扩展的中文描述"
+  },
+  "actionTitle": {
+    "message": "环境音混音台",
+    "description": "工具栏图标的中文提示标题"
+  }
+}

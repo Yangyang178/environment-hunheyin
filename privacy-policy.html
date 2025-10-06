@@ -38,9 +38,12 @@
       <li><code>storage</code>：用于本地保存和恢复音频混音设置。</li>
       <li><code>offscreen</code>：用于在关闭弹窗后继续后台播放环境音（<em>AUDIO_PLAYBACK</em>），不读取网页数据。</li>
     </ul>
+    <p><strong>未申请且未使用</strong>：<code>activeTab</code>。我们遵循最小权限原则，已确认并移除此权限。</p>
+    <p><strong>当前未使用</strong>：<code>host_permissions</code>。扩展默认仅使用本地音频文件，不访问外部站点。</p>
 
     <h2>网络请求</h2>
-    <p>扩展默认使用内置的本地音频文件（位于 <code>sounds/</code> 目录）。如果您选择使用在线音频作为备用资源（需在清晰、单一域名的 <code>host_permissions</code> 下配置），我们仅进行静态音频文件的读取请求，不会携带登录态或敏感信息。</p>
+    <p>扩展默认使用内置的本地音频文件（位于 <code>sounds/</code> 目录），不会访问外部站点。</p>
+    <p>如果未来新增在线音频作为可选资源，我们将严格限定为单一清晰域名的只读访问（通过 <code>host_permissions</code> 进行域名白名单配置），且不注入脚本、不读取网页内容、不携带登录态或敏感信息。</p>
 
     <h2>数据安全</h2>
     <ul>
@@ -62,7 +65,7 @@
       <a href="mailto:yhz123456718@qq.com">yhz123456718@qq.com</a>
     </p>
 
-    <div class="footer">版本：1.0.0｜维护者：Yangyang178｜项目：environment-hunheyin</div>
+    <div class="footer">版本：1.0.1｜维护者：Yangyang178｜项目：environment-hunheyin</div>
   </div>
 </body>
 </html>

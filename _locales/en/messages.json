@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Ambient Mixer",
+    "description": "Extension display name in English"
+  },
+  "extDescription": {
+    "message": "A professional ambient sound mixer. Blend different background effects like an audio engineer.",
+    "description": "Extension description in English"
+  },
+  "actionTitle": {
+    "message": "Ambient Mixer",
+    "description": "Toolbar icon tooltip title in English"
+  }
+}

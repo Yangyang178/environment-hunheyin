@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "环境音混音台",
-  "version": "1.0.0",
-  "description": "专业的环境音混音工具，让你像调音师一样混合不同的背景音效",
+  "name": "__MSG_extName__",
+  "version": "1.0.1",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
   "permissions": [
     "storage",
     "offscreen"
@@ -14,7 +15,7 @@
   },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "环境音混音台",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
